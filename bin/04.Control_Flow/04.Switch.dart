@@ -13,5 +13,6 @@ void main() {
   }
 }
 // 🧠 ব্যাখ্যা:
-// নির্দিষ্ট value match করে
-// break না দিলে next case-এ চলে যাবে
+// switch নির্দিষ্ট value-এর সাথে case মিলিয়ে code চালায়
+// Dart-এ case নিজে থেকে পরের case-এ fall through করে না
+// break; switch statement থেকে বের হয়ে আসে

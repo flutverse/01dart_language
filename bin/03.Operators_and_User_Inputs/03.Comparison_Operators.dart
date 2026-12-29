@@ -19,7 +19,8 @@ void main() {
 // != → সমান নয়
 
 // 👉 Real use:
-
+// int age = 20;
+//
 // if (age >= 18) {
 //   print("Adult");
 // }

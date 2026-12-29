@@ -1,4 +1,4 @@
-//Background Isolate (Isolate.spawn)
+// Background Isolate (Isolate.spawn)
 import 'dart:isolate';
 
 void heavyTask(SendPort sendPort) {
@@ -9,17 +9,19 @@ void heavyTask(SendPort sendPort) {
   sendPort.send(sum);
 }
 
-void main() async {
-  ReceivePort receivePort = ReceivePort();
+Future<void> main() async {
+  final receivePort = ReceivePort();
 
   await Isolate.spawn(heavyTask, receivePort.sendPort);
 
-  receivePort.listen((message) {
-    print("Result: $message");
-  });
-
   print("Main continues...");
+
+  final result = await receivePort.first;
+  print("Result: $result");
+
+  receivePort.close();
 }
 // 🧠 ব্যাখ্যা:
 // heavy কাজ background isolate-এ যায়
 // SendPort / ReceivePort দিয়ে data আদান-প্রদান
+// কাজ শেষ হলে ReceivePort বন্ধ করতে হয়

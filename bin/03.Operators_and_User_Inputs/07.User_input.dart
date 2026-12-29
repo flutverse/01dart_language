@@ -1,3 +1,4 @@
+// Dart-এ input নিতে dart:io ব্যবহার করতে হয়
 import 'dart:io';
 
 void main() {
@@ -5,7 +6,7 @@ void main() {
 
   String? name = stdin.readLineSync();
 
-  print("Hello $name");
+  print("Hello ${name ?? "Guest"}");
 }
 
 // 🧠 ব্যাখ্যা:
@@ -14,13 +15,11 @@ void main() {
 // String? → null হতে পারে
 
 // 🔹 Number Input Example
-
 void numberInput() {
   print("Enter your age:");
 
   String? input = stdin.readLineSync();
   int? age = int.tryParse(input ?? '');
-
   if (age != null) {
     print("Age is $age");
   } else {

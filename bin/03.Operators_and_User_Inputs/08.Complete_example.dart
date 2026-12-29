@@ -3,13 +3,18 @@ import 'dart:io';
 void main() {
   // Input
   print("Enter first number:");
-  int a = int.parse(stdin.readLineSync()!);
+  int? a = int.tryParse(stdin.readLineSync() ?? '');
 
   print("Enter second number:");
-  int b = int.parse(stdin.readLineSync()!);
+  int? b = int.tryParse(stdin.readLineSync() ?? '');
 
   print("Enter your age:");
-  int age = int.parse(stdin.readLineSync()!);
+  int? age = int.tryParse(stdin.readLineSync() ?? '');
+
+  if (a == null || b == null || age == null) {
+    print("Invalid input. Please enter valid numbers.");
+    return;
+  }
 
   // Arithmetic
   print("Sum: ${a + b}");
@@ -20,7 +25,7 @@ void main() {
     print("Division: ${a / b}");
     print("Remainder: ${a % b}");
   } else {
-    print("Division by zero is not allowed.");
+    print("Division and remainder by zero are not allowed.");
   }
 
   // Assignment
@@ -61,11 +66,10 @@ void main() {
 
 /*
 🧠 কী কী ব্যবহার হলো:
-Input → stdin.readLineSync()
-Arithmetic → + - * / %
+Input → stdin.readLineSync(), int.tryParse()
+Arithmetic → + - * / ~/ %
 Assignment → +=
-Comparison → > < ==
-Logical → &&
-Null-aware → ??
-Type test → is
-*/
+Comparison → > < >= <= == !=
+Logical → && || !
+Null-aware → ??, ?., ??=
+Type test → is, is!
