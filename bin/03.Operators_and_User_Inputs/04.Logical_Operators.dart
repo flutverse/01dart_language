@@ -2,14 +2,15 @@ void main() {
   bool x = true;
   bool y = false;
 
-  print(x && y);
-  print(x || y);
-  print(!x);
+  print(x && y); // false
+  print(x || y); // true
+  print(!x); // false
 }
+
 // 🧠 ব্যাখ্যা:
 // && → AND (দুইটাই true হতে হবে)
-// || → OR (একটা true হলেই হবে)
-// ! → উল্টা করে
+// || → OR (যেকোনো একটি true হলেই হবে)
+// !  → NOT (true-কে false, false-কে true করে)
 
 // 👉 Real life example:
 

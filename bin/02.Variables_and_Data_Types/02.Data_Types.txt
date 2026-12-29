@@ -1,37 +1,77 @@
-🔹 int (Integer)
-int a = 10;
 
-🧠 পূর্ণসংখ্যা (decimal ছাড়া)
+🔹 int (Integer)
+int age = 25;
+
+🧠 পূর্ণসংখ্যা (Decimal ছাড়া)
+যেমন: 10, 25, -50
+
 
 🔹 double
 double price = 99.99;
 
-🧠 দশমিক সংখ্যা
+🧠 দশমিক সংখ্যা রাখে।
+যেমন: 10.5, 99.99, -3.14
+
 
 🔹 num
 num x = 10;
 num y = 10.5;
 
-🧠 int + double দুইটাই রাখতে পারে
+🧠 int এবং double উভয় ধরনের সংখ্যা রাখতে পারে।
+
 
 🔹 String
 String name = "Arif";
 
-🧠 টেক্সট/লেখা রাখে
+🧠 টেক্সট বা লেখা রাখে।
+Single অথবা Double quotation ব্যবহার করা যায়।
 
-🔹 bool
+
+🔹 bool (Boolean)
 bool isActive = true;
+bool isLoggedIn = false;
 
-🧠 true / false
+🧠 শুধুমাত্র true অথবা false মান রাখতে পারে।
+
 
 🔹 dynamic
 dynamic data = 10;
 data = "Hello";
+data = true;
 
-🧠 যেকোনো টাইপ নিতে পারে (change করা যায়)
+🧠 যেকোনো ধরনের মান গ্রহণ করতে পারে।
+পরবর্তীতে ভিন্ন Type-এর মান Assign করা যায়।
+এর ফলে Compile-time Type Checking সীমিত হয়ে যায়।
+ভুল Operation করলে Runtime Error হতে পারে।
+
 
 🔹 Object
-Object obj = "Hello";
-obj = 20;
+Object data = "Hello";
+data = 20;
+data = true;
 
-🧠 সবকিছুর parent type (সব type store করতে পারে)
+🧠 Dart-এর অধিকাংশ Non-nullable Object-এর Parent Type।
+যেকোনো Non-nullable Object রাখা যায়।
+তবে Object Type-এর সরাসরি ব্যবহারযোগ্য Operation সীমিত।
+
+
+🔹 Object?
+Object? data = "Hello";
+data = 20;
+data = null;
+
+🧠 Object-এর মতোই যেকোনো Object রাখতে পারে।
+তবে অতিরিক্তভাবে null-ও গ্রহণ করতে পারে।
+? ব্যবহার করলে Type Nullable হয়।
+
+
+🧠 এক নজরে Data Types:
+
+1. int     ➡ পূর্ণসংখ্যা
+2. double  ➡ দশমিক সংখ্যা
+3. num     ➡ int + double
+4. String  ➡ টেক্সট বা লেখা
+5. bool    ➡ true / false
+6. dynamic ➡ যেকোনো Type; Static Type Checking সীমিত
+7. Object  ➡ যেকোনো Non-nullable Object
+8. Object? ➡ যেকোনো Object অথবা null

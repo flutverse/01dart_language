@@ -1,15 +1,56 @@
-🔹 final
+
+🔹 final (Runtime Constant)
+
+final String name = "Arif";
+
+🧠
+
+একবার Value Assign করলে Reassign করা যাবে না।
+Declaration-এর সময় অথবা পরবর্তীতে Value Assign করা যায়।
+Runtime-এ Value নির্ধারণ হতে পারে।
+
+✔ সঠিক:
+
 final name = "Arif";
 
+final age;
+age = 25;
+
+❌ ভুল:
+
+final name = "Arif";
+name = "Rahim"; // Error
+
+
+🔹 const (Compile-time Constant)
+
+const double pi = 3.1416;
+
 🧠
 
-একবার assign করলে change করা যাবে না
-runtime-এ value set হতে পারে
+Compile-time Constant।
+Value Compile-time-এ নির্ধারিত থাকতে হবে।
+Declaration-এর সময়ই Value Assign করতে হয়।
+পরবর্তীতে Reassign করা যায় না।
 
-🔹 const
+✔ সঠিক:
+
 const pi = 3.1416;
+const maxUsers = 100;
 
-🧠
+❌ ভুল:
 
-compile-time constant
-একদম fixed value (change impossible)
+const age;
+age = 25; // Error
+
+const currentTime = DateTime.now(); // Error
+
+
+🧠 final vs const:
+
+1. final ➡ Runtime অথবা Compile-time-এ Initialize হতে পারে।
+2. const ➡ অবশ্যই Compile-time Constant হতে হবে।
+3. final ➡ Declaration-এর সময় অথবা পরে Initialize করা যায়।
+4. const ➡ Declaration-এর সময়ই Initialize করতে হয়।
+5. উভয় ক্ষেত্রেই Reassign করা যায় না।
+6. const Variable-এর Value Compile-time-এ জানা থাকতে হবে।

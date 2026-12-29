@@ -1,6 +1,7 @@
-| Type    | Change possible?   | Notes        |
-| ------- | -----------------  | ------------ |
-| var     | ❌ type change না  | auto detect  |
-| dynamic | ✅ change করা যায়  | flexible     |
-| final   | ❌ value change না | runtime set  |
-| const   | ❌ value change না | compile-time |
+| Keyword | Reassign Variable? | Notes |
+| ------- | ------------------ | ----- |
+| var     | Yes, same type     | Type is inferred |
+| dynamic | Yes, any type      | Type can change |
+| final   | No                 | Assign only once |
+| const   | No                 | Compile-time constant |
+| late    | Depends on type    | Assign value later |

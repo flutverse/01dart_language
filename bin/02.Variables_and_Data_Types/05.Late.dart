@@ -7,5 +7,5 @@ void main() {
 
 // 🧠
 
-// পরে value assign করবো (lazy initialization)
-// null error এড়াতে সাহায্য করে
+// Declaration-এর সময় Value না দিয়ে পরে Assign করা যায়.
+// Value Assign করার আগে ব্যবহার করলে LateInitializationError হবে.

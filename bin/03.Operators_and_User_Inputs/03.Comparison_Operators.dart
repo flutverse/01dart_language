@@ -2,18 +2,21 @@ void main() {
   int a = 10;
   int b = 5;
 
-  print(a > b);   // true
-  print(a < b);   // false
-  print(a >= b);  // true
-  print(a <= b);  // false
-  print(a == b);  // false
-  print(a != b);  // true
+  print(a > b); // true
+  print(a < b); // false
+  print(a >= b); // true
+  print(a <= b); // false
+  print(a == b); // false
+  print(a != b); // true
 }
+
 // 🧠 ব্যাখ্যা:
-// > → বড়
-// < → ছোট
+// >  → বড়
+// <  → ছোট
+// >= → বড় বা সমান
+// <= → ছোট বা সমান
 // == → সমান
-// != → সমান না
+// != → সমান নয়
 
 // 👉 Real use:
 

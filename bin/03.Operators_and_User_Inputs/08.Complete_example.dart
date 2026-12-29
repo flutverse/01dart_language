@@ -13,10 +13,15 @@ void main() {
 
   // Arithmetic
   print("Sum: ${a + b}");
-  print("Sub: ${a - b}");
-  print("Mul: ${a * b}");
-  print("Div: ${a / b}");
-  print("Remainder: ${a % b}");
+  print("Subtraction: ${a - b}");
+  print("Multiplication: ${a * b}");
+
+  if (b != 0) {
+    print("Division: ${a / b}");
+    print("Remainder: ${a % b}");
+  } else {
+    print("Division by zero is not allowed.");
+  }
 
   // Assignment
   int x = a;
@@ -29,7 +34,7 @@ void main() {
   } else if (a < b) {
     print("b is greater");
   } else {
-    print("Both equal");
+    print("Both are equal");
   }
 
   // Logical
