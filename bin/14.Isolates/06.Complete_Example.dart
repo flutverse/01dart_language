@@ -1,6 +1,6 @@
 import 'dart:isolate';
 
-// background task
+// Background task
 void calculate(SendPort sendPort) {
   int sum = 0;
   for (int i = 1; i <= 10000000; i++) {
@@ -9,24 +9,24 @@ void calculate(SendPort sendPort) {
   sendPort.send(sum);
 }
 
-void main() async {
+Future<void> main() async {
   print("Start");
 
-  ReceivePort receivePort = ReceivePort();
+  final receivePort = ReceivePort();
 
   await Isolate.spawn(calculate, receivePort.sendPort);
 
-  receivePort.listen((message) {
-    print("Sum: $message");
-  });
-
   print("Main continues...");
+
+  final result = await receivePort.first;
+  print("Sum: $result");
+
+  receivePort.close();
 }
 // 🧠 SUMMARY
-// Concept	              Meaning
-// Isolate	              parallel worker
-// Main isolate	          main thread
-// Background isolate	    heavy task
-// SendPort	              data send
-// ReceivePort	          data receive
-// compute()	            easy isolate (Flutter)
+// Isolate       → আলাদা memory-তে কাজ করা worker
+// Main isolate  → program-এর main isolate
+// Background    → background isolate-এ heavy task
+// SendPort      → data পাঠায়
+// ReceivePort   → data গ্রহণ করে
+// Isolate.run() → একবারের isolate task সহজে চালায়

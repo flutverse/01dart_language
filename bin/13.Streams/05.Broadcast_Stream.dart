@@ -1,15 +1,26 @@
+import 'dart:async';
+
 Stream<int> count() async* {
-  int i = 1;
-  while (true) {
-    yield i++;
+  for (int i = 1; i <= 5; i++) {
+    await Future.delayed(Duration(seconds: 1));
+    yield i;
   }
 }
 
-void main() {
-  var stream = count().asBroadcastStream();
+Future<void> main() async {
+  final stream = count().asBroadcastStream();
 
-  stream.listen((data) => print("A: $data"));
-  stream.listen((data) => print("B: $data"));
+  // দুইটি listener একই broadcast stream-এর data পাবে।
+  final listenerA = stream.forEach((data) {
+    print("A: $data");
+  });
+
+  final listenerB = stream.forEach((data) {
+    print("B: $data");
+  });
+
+  await Future.wait([listenerA, listenerB]);
 }
 // 🧠 ব্যাখ্যা:
-// multiple listener support করে
+// Broadcast stream একাধিক listener support করে
+// Stream শেষ হলে forEach-এর Future complete হয়

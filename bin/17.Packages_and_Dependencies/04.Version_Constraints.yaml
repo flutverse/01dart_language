@@ -1,12 +1,15 @@
-http: ^0.13.0
+# Caret constraint: compatible updates within the same major version.
+dependencies:
+  http: ^1.6.0
 
-# 🧠 ব্যাখ্যা:
-# ^ → compatible version allow
+# ^1.6.0 means: >=1.6.0 <2.0.0
 
-# 👉 মানে:
-# >=0.13.0 <0.14.0
-
-# 🔹 Other types
-http: 0.13.0     # exact
-http: '>=0.12.0 <0.14.0'  # range
-http: any  # latest (not recommended)
+# Other examples (uncomment one at a time under dependencies):
+# dependencies:
+#   http: 1.6.0
+#
+# dependencies:
+#   http: '>=1.5.0 <2.0.0'
+#
+# dependencies:
+#   http: any # Accepts any version; generally not recommended.
